@@ -1,0 +1,12 @@
+[
+  {"video": "dnS1rrMPcQ0","question": "What are the strong points of pineapple?",
+    "answer_span": ["16:00", "16:14"]},
+  {"video": "dnS1rrMPcQ0", "question": "How many calories do cranberry have", 
+    "answerable": false, "note": "only says 'lower caloried', no number"},
+  {"video": "dnS1rrMPcQ0", "question": "What fruits are high in vitamin C", 
+      "answer_at": ["5:06", "9:00", "9:56", "10:48", "11:24", "14:14", "14:45", "19:08"]},
+  {"video": "dnS1rrMPcQ0", "question": "What are grapes' downsides",
+    "answer_span": ["8:48", "8:51"]},
+  {"video": "dnS1rrMPcQ0", "question": "O que compõe maior parte das calorias do côco?",
+    "answer_span": ["5:57", "6:10"]}
+]

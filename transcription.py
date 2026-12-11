@@ -8,9 +8,13 @@ def video_id(url: str) -> str:
         raise ValueError("Invalid link")
     return m.group(1)
 
-def transcription(url: str, languages=("pt", "en")) -> str:
+def segments(url: str, languages=("pt", "en")) -> list[tuple[float, str]]:
+    """Return the captions as [(start_seconds, text), ...], keeping the timestamps."""
     t = YouTubeTranscriptApi().fetch(video_id(url), languages=languages)
-    return " ".join(s.text for s in t)
+    return [(s.start, s.text) for s in t]
+
+def transcription(url: str, languages=("pt", "en")) -> str:
+    return " ".join(text for _, text in segments(url, languages))
 
 if __name__ == "__main__":
     url = sys.argv[1] if len(sys.argv) > 1 else input("Video link: ")

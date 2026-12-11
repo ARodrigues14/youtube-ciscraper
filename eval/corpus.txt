@@ -1,0 +1,6 @@
+# Videos indexed for every evaluation, with or without questions. One YouTube link per line.
+# Talon Fitness, "Nutrition Tier Lists": same channel and format, so they compete with each other.
+https://www.youtube.com/watch?v=dnS1rrMPcQ0
+https://www.youtube.com/watch?v=yszOe0Fu0EE
+https://www.youtube.com/watch?v=zmVJMroKoS4
+https://www.youtube.com/watch?v=hLqxf6cCR6A
