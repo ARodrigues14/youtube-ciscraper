@@ -1,5 +1,5 @@
 /.venv
 /transcription.txt
-/__pycache__
+__pycache__/
 /.rag
 /.vscode
