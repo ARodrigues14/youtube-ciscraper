@@ -56,8 +56,8 @@ SEGMENTS_DIR = ROOT / ".rag_talon" / "segments"
 PAUSE_SECONDS = 2   # minimum gap between YouTube downloads (YouTube blocks clients that go too fast)
 SAVE_EVERY = 10     # write the index to disk every N videos (and always at the end)
 # ~200 words per chunk with ~20% overlap: the best setting in _rag_learning/eval/results.csv.
-CHUNK_CHARS = 1100
-OVERLAP_CHARS = 200
+CHUNK_CHARS = 800
+OVERLAP_CHARS = int(0.2 * CHUNK_CHARS)
 
 PROMPT = PromptTemplate.from_template(
     """You answer questions about Talon Fitness YouTube videos using ONLY the excerpts inside <context>.
@@ -130,11 +130,17 @@ def load_video(url: str) -> list[Document]:
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_CHARS, chunk_overlap=OVERLAP_CHARS, add_start_index=True
     )
-    docs = splitter.create_documents([full_text], metadatas=[{"video_id": vid, "title": title}])
+    # The chunk settings go into every chunk, so evaluate_talon.py can tell which settings an index was built with.
+    meta = {"video_id": vid, "title": title, "chunk_chars": CHUNK_CHARS, "overlap_chars": OVERLAP_CHARS}
+    docs = splitter.create_documents([full_text], metadatas=[meta])
     for doc in docs:
         # start_index is a character position; the caption containing it gives the timestamp.
-        caption = max(bisect_right(offsets, doc.metadata.pop("start_index")) - 1, 0)
+        first_char = doc.metadata.pop("start_index")
+        caption = max(bisect_right(offsets, first_char) - 1, 0)
         doc.metadata["start"] = int(segs[caption][0])
+        # end: when the caption after the chunk's last character starts (used by evaluate_talon.py).
+        last = max(bisect_right(offsets, first_char + len(doc.page_content) - 1) - 1, 0)
+        doc.metadata["end"] = segs[last + 1][0] if last + 1 < len(segs) else segs[last][0] + 10
     return docs
 
 
@@ -252,6 +258,27 @@ def format_context(docs: list[Document]) -> str:
     ) or "(no excerpts found)"
 
 
+def check_models(*models: str) -> None:
+    """Exit with a clear message if Docker Model Runner is off or a model isn't pulled.
+
+    Without this, a missing model shows up as a long traceback ending in "Error code: 404".
+    """
+    try:
+        with urllib.request.urlopen(f"{DMR_URL}/models", timeout=5) as r:
+            ids = [m["id"] for m in json.load(r)["data"]]
+    except Exception:
+        sys.exit(f"Docker Model Runner is not answering at {DMR_URL}.\n"
+                 "Open Docker Desktop and wait until it says 'Engine running', then try again.")
+    # The server lists "docker.io/ai/llama3.2:latest"; people type "ai/llama3.2".
+    short = lambda name: name.removeprefix("docker.io/").removesuffix(":latest")
+    available = {short(i) for i in ids}
+    missing = [m for m in models if short(m) not in available]
+    if missing:
+        sys.exit(f"Model(s) not pulled in Docker: {', '.join(missing)}\n"
+                 f"You have: {', '.join(sorted(available)) or 'none'}\n"
+                 f"Either pull it (docker model pull {missing[0]}) or pick one you have with --model.")
+
+
 def make_llm(model: str) -> ChatOpenAI:
     """A chat model served by Docker Model Runner."""
     return ChatOpenAI(model=model, base_url=DMR_URL, api_key=DMR_KEY, temperature=0)
@@ -309,11 +336,7 @@ def main() -> None:
         urls += new
 
     print(f"Search: {EMBED_MODEL}  Answers: {args.model}  ({DMR_URL})")
-    try:
-        urllib.request.urlopen(f"{DMR_URL}/models", timeout=5).close()
-    except Exception:
-        sys.exit(f"Docker Model Runner is not answering at {DMR_URL}.\n"
-                 "Open Docker Desktop and wait until it says 'Engine running', then try again.")
+    check_models(EMBED_MODEL, args.model)
     store = open_store(make_embeddings())
     have = set() if args.reindex else indexed_videos(store)
     todo = [u for u in urls if video_id(u) not in have]

@@ -1,0 +1,4 @@
+date,embed_model,chunk_chars,overlap_chars,n_videos,n_chunks,n_questions,recall@1,recall@3,recall@5,mrr,hit@300w,hit@1000w
+2026-12-13 02:00,ai/embeddinggemma-2,600,120,32,1649,30,0.533,0.7,0.867,0.659,0.7,0.933
+2026-12-13 01:59,ai/embeddinggemma-2,800,160,32,1241,30,0.5,0.7,0.8,0.635,0.667,0.833
+2026-12-13 02:01,ai/embeddinggemma-2,1100,220,32,902,30,0.367,0.7,0.833,0.55,0.367,0.833

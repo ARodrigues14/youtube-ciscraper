@@ -4,5 +4,4 @@ __pycache__/
 .rag/
 /.vscode
 /.rag_talon
-questions.json
-questions.example.json
+talon_questions.json
