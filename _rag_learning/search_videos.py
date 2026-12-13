@@ -1,9 +1,9 @@
 r"""Index YouTube videos and search them, to see what retrieval returns before any LLM is involved.
 
-    .venv\Scripts\python.exe search_videos.py <url> [<url> ...]      # index (or reuse) and ask
-    .venv\Scripts\python.exe search_videos.py                         # ask over what is already indexed
-    .venv\Scripts\python.exe search_videos.py <url> --k 3 --max-words 150 --reindex
-    .venv\Scripts\python.exe search_videos.py --answer --show-prompt   # full RAG: retrieve + Claude
+    .venv\Scripts\python.exe _rag_learning\search_videos.py <url> [<url> ...]      # index (or reuse) and ask
+    .venv\Scripts\python.exe _rag_learning\search_videos.py                         # ask over what is already indexed
+    .venv\Scripts\python.exe _rag_learning\search_videos.py <url> --k 3 --max-words 150 --reindex
+    .venv\Scripts\python.exe _rag_learning\search_videos.py --answer --show-prompt   # full RAG: retrieve + Claude
 
 The index is saved in .rag/ so a video is only downloaded and embedded once.
 """

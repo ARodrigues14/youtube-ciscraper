@@ -1,8 +1,8 @@
 r"""Measure retrieval quality with your own questions, and compare chunking settings.
 
-    .venv\Scripts\python.exe evaluate.py eval\questions.json
-    .venv\Scripts\python.exe evaluate.py eval\questions.json --max-words 100 200 300 --overlap 0 0.05 0.2
-    .venv\Scripts\python.exe evaluate.py eval\questions.json --details --show-chunks 3
+    .venv\Scripts\python.exe _rag_learning\evaluate.py _rag_learning\eval\questions.json
+    .venv\Scripts\python.exe _rag_learning\evaluate.py _rag_learning\eval\questions.json --max-words 100 200 300 --overlap 0 0.05 0.2
+    .venv\Scripts\python.exe _rag_learning\evaluate.py _rag_learning\eval\questions.json --details --show-chunks 3
 
 QUESTIONS FILE: a JSON list of
     {"video": "<YouTube link or 11-char id>", "question": "...", "answer_span": ["8:50", "8:58"]}

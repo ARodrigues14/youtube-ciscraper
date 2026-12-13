@@ -1,5 +1,8 @@
 /.venv
 /transcription.txt
 __pycache__/
-/.rag
+.rag/
 /.vscode
+/.rag_talon
+questions.json
+questions.example.json

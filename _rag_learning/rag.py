@@ -4,8 +4,12 @@ Stage 1: chunk(). Stage 2: embed(). Stage 3: cosine(), Index, search(). Stage 4:
 """
 from __future__ import annotations
 
+import sys
 from functools import lru_cache
 from pathlib import Path
+
+# transcription.py lives in the project root, one folder up; every script here imports rag first.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 # Embedding model: 384-dim vectors, max 512 tokens per input (longer text is truncated silently).
 EMBED_MODEL = "intfloat/multilingual-e5-small"

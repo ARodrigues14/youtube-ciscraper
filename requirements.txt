@@ -9,3 +9,6 @@ youtube-transcript-api==1.2.5
 numpy==2.5.5
 sentence-transformers==6.3.0
 torch==2.15.0
+langchain-core==1.9.4
+langchain-text-splitters==1.2.0
+langchain-openai==1.8.9

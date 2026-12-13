@@ -26,7 +26,7 @@ python -m venv .venv
 # macOS / Linux
 source .venv/bin/activate
 
-pip install youtube-transcript-api
+pip install -r requirements.txt
 ```
 
 Install Claude Code and run `claude` once so it can log you in.
@@ -77,6 +77,26 @@ Every answer is also saved to an [Obsidian](https://obsidian.md) note, which ope
 - The default vault is `Documents/Obsidian Vault` in your home folder. To use another vault, set the `OBSIDIAN_VAULT` environment variable to its folder, for example `setx OBSIDIAN_VAULT "C:\Users\me\Documents\Vault Tese"` on Windows. To change the folder inside the vault, edit `OBSIDIAN_FOLDER` in `ask_claude.py`.
 - If the vault folder doesn't exist, answers are only printed.
 
+### Ask questions across many videos (RAG)
+
+`talon_rag.py` searches several videos at once and answers from the parts that matter, with timestamped links to each source. It comes set up with four Talon Fitness "Nutrition Tier Lists" videos.
+
+```bash
+python talon_rag.py                                   # index the videos, then ask questions until you press Enter
+python talon_rag.py "What fruit has the most vitamin C?"   # one question, then exit
+python talon_rag.py --add "https://www.youtube.com/watch?v=XXXXXXXXXXX"   # index another video too
+```
+
+- The video list is `talon_videos.txt`, one link per line. `--add` appends to it.
+- Each video is downloaded and embedded once; the index is saved in `.rag_talon/`. Use `--reindex` to rebuild it.
+- `--k 8` gives Claude more excerpts; `--show-sources` prints the text of each excerpt used.
+- It runs locally on [Docker Model Runner](https://docs.docker.com/ai/model-runner/), for free. In Docker Desktop, open *Settings → AI* and turn on Docker Model Runner and host-side TCP support (port 12434). Then pull the two models:
+  - `docker model pull ai/embeddinggemma-2`: finds the relevant excerpts
+  - `docker model pull ai/llama3.2`: writes the answer. Any chat model works; pass it with `--model ai/<name>`.
+- It uses LangChain: a text splitter, an in-memory vector store, and the OpenAI-compatible client pointed at Docker Model Runner.
+
+`_rag_learning/` holds the same pipeline written from scratch, with its tests and retrieval evaluation. Run its tests with `cd _rag_learning` then `python -m unittest`.
+
 ### Only download a transcript (optional)
 
 If you just want the transcript as a text file, without Claude:
@@ -112,5 +132,8 @@ On Windows, double-click `ask_claude.bat` to start `ask_claude.py` in a console 
 youtube_ciscraper/
 ├── ask_claude.bat     # Windows double-click launcher for ask_claude.py
 ├── ask_claude.py      # Interactive Q&A over a transcript using Claude Code
+├── talon_rag.py       # Q&A across many videos with a LangChain RAG
+├── talon_videos.txt   # Videos that talon_rag.py indexes
+├── _rag_learning/     # The RAG written from scratch: code, tests, evaluation
 └── transcription.py   # Fetches a YouTube transcript (used by ask_claude.py; can also save it to a file)
 ```
