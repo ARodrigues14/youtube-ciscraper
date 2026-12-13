@@ -6,7 +6,7 @@ The main script is **`ask_claude.py`**. Give it a YouTube link and it fetches th
 
 A second, optional script, **`transcription.py`**, only downloads a transcript to a text file. `ask_claude.py` uses its fetching code, but you never have to run it.
 
-`ask_claude.py` calls the [Claude Code](https://claude.com/claude-code) CLI (`claude -p`), so it runs on your Claude subscription. You **don't need an API key or API credits**.
+`ask_claude.py` calls the [Claude Code](https://claude.com/claude-code) CLI (`claude -p`), so it runs on your Claude subscription. You **don't need an API key or API credits** but you still need Claude Code (or some other model if desired) on your machine.
 
 ## Requirements
 
@@ -137,3 +137,6 @@ youtube_ciscraper/
 ├── _rag_learning/     # The RAG written from scratch: code, tests, evaluation
 └── transcription.py   # Fetches a YouTube transcript (used by ask_claude.py; can also save it to a file)
 ```
+
+## Chunk Sizes
+Upon evaluating the data based on a set of pre-designed questions (`talon_questions.json`), it was found that a chunk size of 500 characters with a 30% overlap (150 characters) produced the best results, measured by hit@1000w. This metric checks whether the correct transcript excerpt appears within the first 1,000 words of retrieved text, which is roughly the amount of context the language model receives. In other words, it measures how often the model actually has the answer available when generating a response.

@@ -1,0 +1,42 @@
+[
+  {"video": "dnS1rrMPcQ0", "question": "What are the strong points of pineapple?", "answer_span": ["16:00", "16:14"]},
+  {"video": "dnS1rrMPcQ0", "question": "What are grapes' downsides", "answer_span": ["8:48", "8:51"]},
+  {"video": "dnS1rrMPcQ0", "question": "O que compõe maior parte das calorias do côco?", "answer_span": ["5:57", "6:10"]},
+  {"video": "dnS1rrMPcQ0", "question": "What fruits are high in vitamin C",
+    "answer_at": ["5:06", "9:00", "9:56", "10:48", "11:24", "14:14", "14:45", "19:08"]},
+
+  {"video": "gIhzFEfGRII", "question": "What tier does Talon put Kit Kat in?", "answer_span": ["6:45", "6:47"]},
+  {"video": "gIhzFEfGRII", "question": "Why is Almond Joy in the B tier?", "answer_span": ["2:59", "3:11"]},
+  {"video": "gIhzFEfGRII", "question": "Which candy has the highest protein content?", "answer_span": ["8:50", "9:13"]},
+
+  {"video": "cNNhQrDEa_4", "question": "How much vitamin C do rose hips have?", "answer_span": ["22:04", "22:10"]},
+  {"video": "cNNhQrDEa_4", "question": "Are cloudberries a good source of vitamin C?", "answer_span": ["7:41", "7:49"]},
+  {"video": "cNNhQrDEa_4", "question": "What is lingonberry the richest source of?", "answer_span": ["13:02", "13:06"]},
+  {"video": "cNNhQrDEa_4", "question": "Is jujube good for digestion?", "answer_span": ["11:57", "12:08"]},
+
+  {"video": "kH6rIYXZ08U", "question": "Why shouldn't you eat too many acerola cherries?", "answer_span": ["17:53", "18:04"]},
+  {"video": "zmVJMroKoS4", "question": "Why is olive oil good for the heart?", "answer_span": ["17:50", "18:03"]},
+  {"video": "hLqxf6cCR6A", "question": "O iogurte grego tem muita proteína?", "answer_span": ["14:39", "14:46"]},
+  {"video": "yszOe0Fu0EE", "question": "Is chicken breast high in fat?", "answer_span": ["9:55", "10:04"]},
+
+  {"video": "LI-sU1oxeWo", "question": "Which meat is the best source of iron?", "answer_span": ["2:44", "2:52"]},
+  {"video": "tks0l1xXzh0", "question": "Qual é a semente com mais ferro?", "answer_span": ["3:26", "3:36"]},
+  {"video": "0U_cjYFpwqE", "question": "Which seaweed is the best source of iron?", "answer_span": ["4:43", "4:58"]},
+  {"video": "0ekX1bE_gIM", "question": "Which bean is the best source of zinc?", "answer_span": ["2:57", "3:06"]},
+  {"video": "Fd4pXOYO9Hg", "question": "Which mushroom has the most vitamin B3?", "answer_span": ["4:40", "4:50"]},
+  {"video": "K8HuhaKObZs", "question": "Which nut is the highest in saturated fat?", "answer_span": ["4:56", "5:09"]},
+  {"video": "N-4obfDzPYY", "question": "Qual é o condimento com menos calorias?", "answer_span": ["6:51", "6:58"]},
+  {"video": "SjzkAsaFAek", "question": "Quanta fibra tem o chocolate negro?", "answer_span": ["8:49", "8:56"]},
+  {"video": "TSjsYSRQb9M", "question": "Which cheese is the best source of vitamin B6?", "answer_span": ["7:32", "7:55"]},
+  {"video": "cfIepqHgWQ4", "question": "Which milk is the best source of vitamin B1?", "answer_span": ["3:58", "4:17"]},
+  {"video": "dp_1u2KJx-0", "question": "Which grain is the best source of magnesium?", "answer_span": ["3:15", "3:34"]},
+  {"video": "gCwOo8VuwR8", "question": "Which organ meat is the best source of selenium?", "answer_span": ["9:17", "9:28"]},
+  {"video": "kYmlw01oqPQ", "question": "Which cereal has the highest fat content?", "answer_span": ["13:23", "13:43"]},
+  {"video": "fD07raxrJVo", "question": "Which vegetable is the best source of carotenoids?", "answer_span": ["9:12", "9:21"]},
+  {"video": "vIZQ8YCwzL0", "question": "Qual é a farinha menos nutritiva?", "answer_span": ["8:03", "8:22"]},
+
+  {"video": "dnS1rrMPcQ0", "question": "How many calories do cranberry have", "answerable": false,
+    "note": "only says 'lower caloried', no number"},
+  {"video": "gIhzFEfGRII", "question": "How much does a Snickers bar cost?", "answerable": false,
+    "note": "prices are never mentioned"}
+]

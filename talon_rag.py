@@ -56,8 +56,8 @@ SEGMENTS_DIR = ROOT / ".rag_talon" / "segments"
 PAUSE_SECONDS = 2   # minimum gap between YouTube downloads (YouTube blocks clients that go too fast)
 SAVE_EVERY = 10     # write the index to disk every N videos (and always at the end)
 # ~200 words per chunk with ~20% overlap: the best setting in _rag_learning/eval/results.csv.
-CHUNK_CHARS = 800
-OVERLAP_CHARS = int(0.2 * CHUNK_CHARS)
+CHUNK_CHARS = 500
+OVERLAP_CHARS = int(0.3 * CHUNK_CHARS)
 
 PROMPT = PromptTemplate.from_template(
     """You answer questions about Talon Fitness YouTube videos using ONLY the excerpts inside <context>.
@@ -115,8 +115,13 @@ def fetch_transcript(url: str) -> tuple[str, list[tuple[float, str]]]:
     return title, segs
 
 
-def load_video(url: str) -> list[Document]:
-    """Get a video's captions (from the cache or YouTube) and split them into chunks with start times."""
+def load_video(url: str, chunk_chars: int | None = None, overlap_chars: int | None = None) -> list[Document]:
+    """Get a video's captions (from the cache or YouTube) and split them into chunks with start times.
+
+    chunk_chars / overlap_chars default to CHUNK_CHARS / OVERLAP_CHARS; evaluate_talon.py --chunks passes others.
+    """
+    chunk_chars = chunk_chars or CHUNK_CHARS
+    overlap_chars = OVERLAP_CHARS if overlap_chars is None else overlap_chars
     vid = video_id(url)
     title, segs = fetch_transcript(url)
     # Join the captions into one text, remembering where each caption starts in it.
@@ -128,10 +133,10 @@ def load_video(url: str) -> list[Document]:
     full_text = " ".join(parts)
 
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_CHARS, chunk_overlap=OVERLAP_CHARS, add_start_index=True
+        chunk_size=chunk_chars, chunk_overlap=overlap_chars, add_start_index=True
     )
     # The chunk settings go into every chunk, so evaluate_talon.py can tell which settings an index was built with.
-    meta = {"video_id": vid, "title": title, "chunk_chars": CHUNK_CHARS, "overlap_chars": OVERLAP_CHARS}
+    meta = {"video_id": vid, "title": title, "chunk_chars": chunk_chars, "overlap_chars": overlap_chars}
     docs = splitter.create_documents([full_text], metadatas=[meta])
     for doc in docs:
         # start_index is a character position; the caption containing it gives the timestamp.
